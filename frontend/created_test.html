@@ -27,7 +27,7 @@
           <h1>Создание теста</h1>
           <p>Добавляй вопросы, варианты ответа и изображение-заголовок.</p>
         </div>
-        <button class="submit-btn logout-btn" onclick="saveTest()">Сохранить тест</button>
+        <button class="submit-btn logout-btn" id="saveTestBtn">Сохранить тест</button>
       </div>
 
       <section class="panel">
@@ -37,15 +37,20 @@
 
           <label for="testDesc">Описание</label>
           <textarea id="testDesc" rows="3" placeholder="Краткое описание теста"></textarea>
+          
 
           <div class="questions-block">
             <h3>Вопросы</h3>
-
             <div id="questionsContainer"></div>
+            <div class="add-question-wrap">
+              <button type="button" class="submit-btn" id="addQuestionBtn">+ Добавить вопрос</button>
 
-            <button type="button" class="submit-btn" onclick="addQuestion()">
-              + Добавить вопрос
-            </button>
+              <div class="question-type-menu" id="questionTypeMenu">
+                <button type="button" data-type="single">Один правильный</button>
+                <button type="button" data-type="multiple">Несколько правильных</button>
+                <button type="button" data-type="text">Текстовый ответ</button>
+              </div>
+            </div>
           </div>
         </form>
       </section>
@@ -54,37 +59,42 @@
 
   <div id="toast" class="toast"></div>
 
-  <template id="questionTemplate">
-    <div class="question-card">
-      <label>Изображение заголовка вопроса</label>
-      <input type="file" accept="image/*" class="image-input" />
-
-      <div class="image-preview-wrap">
-        <img class="image-preview" alt="Preview" />
+  <template id="answer">
+    <div class="answer">
+      <br>
+      <label>Вариант ответа</label>
+      <div class="checkbox_flex">
+        <div class="checkbox"><input type="checkbox" class="checkbox_current"></div>
+        <input type="text" class="answer-option" placeholder="Ответ" />
       </div>
-
-      <label>Текст вопроса</label>
-      <input type="text" class="question-text" placeholder="Введите вопрос" />
-
-      <label>Вариант 1</label>
-      <input type="text" class="answer-option" placeholder="Ответ 1" />
-
-      <label>Вариант 2</label>
-      <input type="text" class="answer-option" placeholder="Ответ 2" />
-
-      <label>Вариант 3</label>
-      <input type="text" class="answer-option" placeholder="Ответ 3" />
-
-      <label>Вариант 4</label>
-      <input type="text" class="answer-option" placeholder="Ответ 4" />
-
-      <label>Правильный ответ (1-4)</label>
-      <input type="number" class="correct-answer" min="1" max="4" value="1" />
-
-      <button type="button" class="submit-btn remove-btn">Удалить вопрос</button>
+      <button type="button" class="l-mini-submit-btn remove-answer">Удалить ответ</button>
+      <br><br><br>
     </div>
   </template>
 
-  <script src="/front/created_test.js" type="module"></script>
+  <template id="questionTemplate">
+  <div class="question-card">
+    <div class="input-with-image">
+      <input type="text" class="question-text" placeholder="Введите вопрос" />
+
+      <label class="image-upload-btn">
+        Добавить картинку
+        <input type="file" accept="image/*" class="image-input">
+      </label>
+    </div>
+
+    <div class="image-preview-wrap" style="display:none;">
+      <img class="image-preview" alt="" width="350" />
+    </div>
+
+    <div class="answer-container"></div>
+
+    <button type="button" class="l-mini-submit-btn add-answer-btn">Добавить вариант ответа</button>
+    <button type="button" class="submit-btn remove-btn">Удалить вопрос</button>
+    </div>
+  </template>
+
+
+  <script type="module" src="/front/created_test.js" defer></script>
 </body>
 </html>
