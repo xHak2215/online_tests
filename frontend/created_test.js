@@ -8,6 +8,7 @@ const templateVariantionAnswer = document.getElementById('VariantionAnswer');
 const templateTextQuestion = document.getElementById('questionTextTemplate');
 
 const questionMatchTemplate = document.getElementById('questionMatchTemplate');
+const templateMathAnsewer =  document.getElementById('matchItemTemplate');
 
 // для выбора типа
 const addQuestionBtn = document.getElementById("addQuestionBtn");
@@ -81,61 +82,40 @@ function addQuestion(num, questionType) {
     const answerCard = answerClone.querySelector('.VariantionAnswer');
   }
 
-  function addMathQuestion() {
-    const tpl = document.getElementById("questionMatchTemplate");
-    const question = tpl.content.cloneNode(true);
+function addMathQuestion() {
+  const clones = clone.cloneNode(true);
+  const card = clones.querySelector(".match-block");
 
-    const answerContainer = card.querySelector(".answer-container");
-    const addAnswerBtn = card.querySelector(".add-answer-btn");
-    const typeSelect = card.querySelector(".question-type");
+  const leftItems = card.querySelector(".left-items");
+  const rightItems = card.querySelector(".right-items");
+  const addLeftBtn = card.querySelector(".add-left-item");
+  const addRightBtn = card.querySelector(".add-right-item");
 
-    const matchTpl = document.getElementById("matchTemplate");
-    const matchNode = matchTpl.content.cloneNode(true);
-    const matchBlock = matchNode.querySelector(".match-block");
+  const itemTemplate = templateMathAnsewer.content.cloneNode(true);
 
-    const leftItems = matchBlock.querySelector(".left-items");
-    const rightItems = matchBlock.querySelector(".right-items");
-    const addLeftBtn = matchBlock.querySelector(".add-left-item");
-    const addRightBtn = matchBlock.querySelector(".add-right-item");
+  function addItem(container) {
+    const itemClone = itemTemplate.cloneNode(true);
+    const item = itemClone.querySelector(".match-item");
 
-    function addItem(container) {
-      const itemTpl = document.getElementById("matchItemTemplate");
-      const itemNode = itemTpl.content.cloneNode(true);
-      const item = itemNode.querySelector(".match-item");
-
-      item.querySelector(".remove-match-item").addEventListener("click", () => {
-        item.remove();
-      });
-
-      container.appendChild(item);
-    }
-
-    addLeftBtn.addEventListener("click", () => addItem(leftItems));
-    addRightBtn.addEventListener("click", () => addItem(rightItems));
-
-    addItem(leftItems);
-    addItem(rightItems);
-
-    answerContainer.appendChild(matchBlock);
-
-  function addAnswer() {
-    const answerTpl = document.getElementById("answer");
-    const answerNode = answerTpl.content.cloneNode(true);
-    const answerEl = answerNode.querySelector(".answer");
-
-    answerEl.querySelector(".remove-answer").addEventListener("click", () => {
-      answerEl.remove();
+    item.querySelector(".remove-match-item").addEventListener("click", () => {
+      item.remove();
     });
 
-    answerContainer.appendChild(answerNode);
+    container.appendChild(item);
   }
 
-  addAnswerBtn.addEventListener("click", addAnswer);
-  card.querySelector(".remove-btn").addEventListener("click", () => card.remove());
+  addLeftBtn.addEventListener("click", () => addItem(leftItems));
+  addRightBtn.addEventListener("click", () => addItem(rightItems));
 
-  addAnswerBtn.style.display = "block";
-  addAnswer();
-  }
+  addItem(leftItems);
+  addItem(rightItems);
+
+  const left = [...card.querySelectorAll(".left-items .match-input")].map(i => i.value.trim());
+  const right = [...card.querySelectorAll(".right-items .match-input")].map(i => i.value.trim());
+
+  return { card, left, right };
+}
+
 
   imageInput.addEventListener('change', function () {
     const file = this.files[0];
@@ -158,6 +138,8 @@ function addQuestion(num, questionType) {
     addVariantionQuestion();
   } else if (questionType === "text") {
     addTextQuestion();
+  } else if (questionType === "match"){
+    addMathQuestion();
   } else {
     addTextQuestion();
     console.log("warning");
@@ -235,7 +217,6 @@ questionTypeMenu.addEventListener("click", (e) => {
   if (!btn) return;
 
   questionType = btn.dataset.type;
-  console.log(questionType);
   questionTypeMenu.classList.remove("show");
 });
 
